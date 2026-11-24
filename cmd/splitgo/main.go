@@ -80,6 +80,7 @@ func run() error {
 
 	notifier, err := push.New[snowflake.ID](context.Background(), db, push.Options{
 		Subscriber: cfg.PushSubscriber(),
+		BaseURL:    cfg.BaseURL,
 	})
 	if err != nil {
 		return webkit.Internal.New("error configuring push notifications", err)
